@@ -10,6 +10,12 @@ parameters:
       yolo_backend: tensorRT # Supported values: 'onnx', 'onnxruntime', 'tensorRT', 'tensorrt'. Similar to the SAM backend, TensorRT can provide faster inference times but requires specific hardware and software dependencies, while ONNX Runtime offers broader compatibility at the cost of potentially slower performance.
       # Paths to the ONNX models for YOLO and SAM, which are used for object detection and segmentation respectively. These should be set to the paths where the models are located in your workspace.
       yolo_model: $(env TUE_ENV_WS_DIR)/build/yolo_onnx_ros/resources/yolo26m/yolo26m.trt
+      # Minimum confidence of a YOLO detection; set per model (both backends use it)
+      yolo_confidence_threshold: 0.4
+      # Translation of the model's labels into the object list of ROBOT_ENV (objects, categories, labels to drop).
+      # Written by robocup_knowledge's detector_label_map when the world model is configured (world_model.launch);
+      # check what a model can tell with: rosrun robocup_knowledge detector_label_map --labels <model>/coco.names
+      label_map: $(env HOME)/.ros/detector_label_map.yaml
       sam_encoder: $(env TUE_ENV_WS_DIR)/build/sam_onnx_ros/resources/speed_SAM/SAM_encoder.onnx
       sam_decoder: $(env TUE_ENV_WS_DIR)/build/sam_onnx_ros/resources/speed_SAM/SAM_mask_decoder.onnx
       sam_backend: tensorRT # or onnx
@@ -25,11 +31,3 @@ parameters:
       dbscan:
         eps: 0.02 # DBSCAN epsilon parameter in cm (maximum distance between points in acluster)
         min_samples: 60 # DBSCAN minimum number of points in a cluster
-
-      # a mapping between yolo labels and surface labels, used to assign a surface label to clusters based on the yolo detections they overlap with
-      surface_label_map:
-        # example:
-        # - entity: office_desk
-        #   yolo_label: desk
-        - entity: dinner_table
-          yolo_label: dining table
