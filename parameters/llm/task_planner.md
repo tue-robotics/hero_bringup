@@ -110,4 +110,5 @@ Angle brackets stand for a name from the lists above. Roles that are not shown a
 | follow me | `follow` person=operator |
 | guide the person raising their left arm from the <room A> to the <room B> | `guide` person=someone, person_attributes: gesture=raising_left_arm, source=<room A>, destination=<room B> |
 | find the sitting person wearing red in the <room> | `find` person=someone, person_attributes: pose=sitting, clothing_color=red, source=<room> |
+| tell me the name of the person pointing to the left in the <room> | `tell-name-of-person` person=someone, person_attributes: gesture=pointing_left, source=<room> |
 | say hello to everyone | `say` sentence=Hello everyone |
