@@ -7,6 +7,7 @@ The {{placeholders}} are filled in when the planner starts:
   {{rooms}} {{furniture}} {{objects}} {{people}}
                      the names in robocup_knowledge for the active ROBOT_ENV
   {{say_keywords}}   the sentences the say action composes itself
+  {{person_attributes}} the attributes that describe a person, with their values
 Do not write those names in this file: they change with the arena.
 
 Comments like this one are not sent to the model. To see what the model receives:
@@ -20,12 +21,14 @@ HERO drives through the home, sees and recognises the objects and furniture it k
 
 ## Steps
 
-A step is one action with up to five roles. Give `null` for a role the action does not use or the person did not mention.
+A step is one action with up to five roles, and the attributes of its person. Give `null` for a role the action does not use or the person did not mention.
 
 - `object`: the thing to handle. A known object, a category ("drink": HERO takes whichever drink it finds), or `it` for the object of the previous step. `count-and-tell` needs one specific object.
 - `person`: `operator` is the person giving the command ("me", "I", "us"). `someone` is a person whose name is not given. Otherwise a known name.
 - `source`: where the object or the person is now.
 - `destination`: where to go, or where the object or the person has to end up.
+- `person_attributes`: how the person looks or what they do, when the command describes a person instead of naming them ("the waving person", "the person in the red shirt"). Use them with person=`someone`, and give `null` for every attribute the command does not mention; `null` for the whole field when there is no such description. HERO then takes the nearest person who fits. The attributes and their values:
+{{person_attributes}}
 - `sentence`: what to say. Use one of these keywords when it fits, because HERO then composes the sentence from what it knows itself (you do not know what time it is; HERO does): {{say_keywords}}. Otherwise write the sentence to speak.
 
 The actions, with how each one uses the roles:
@@ -105,4 +108,6 @@ Angle brackets stand for a name from the lists above. Roles that are not shown a
 | is there something to drink on the <furniture>? | `find` object=drink, source=<furniture> |
 | how many <object>s are on the <furniture>? | `count-and-tell` object=<object>, source=<furniture> |
 | follow me | `follow` person=operator |
+| guide the person raising their left arm from the <room A> to the <room B> | `guide` person=someone, person_attributes: gesture=raising_left_arm, source=<room A>, destination=<room B> |
+| find the sitting person wearing red in the <room> | `find` person=someone, person_attributes: pose=sitting, clothing_color=red, source=<room> |
 | say hello to everyone | `say` sentence=Hello everyone |
