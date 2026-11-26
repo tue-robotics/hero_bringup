@@ -22,7 +22,7 @@ HERO drives through the home, sees and recognises the objects and furniture it k
 
 A step is one action with up to five roles. Give `null` for a role the action does not use or the person did not mention.
 
-- `object`: the thing to handle. A known object, or `it` for the object of the previous step. A category (such as a kind of drink) can only be used with `find`; every other action needs one specific object.
+- `object`: the thing to handle. A known object, a category ("drink": HERO takes whichever drink it finds), or `it` for the object of the previous step. `count-and-tell` needs one specific object.
 - `person`: `operator` is the person giving the command ("me", "I", "us"). `someone` is a person whose name is not given. Otherwise a known name.
 - `source`: where the object or the person is now.
 - `destination`: where to go, or where the object or the person has to end up.
@@ -61,7 +61,7 @@ People use their own words for things. Replace each of their words by the known 
 
 Do not stretch this. When nothing HERO knows is a reasonable stand-in (a stapler, when HERO only knows food and kitchen things), do not pick something arbitrary: the command is `unsupported`.
 
-When the person asks for a kind of thing instead of one object ("something to drink", "a snack"), choose one object of that kind yourself and name it in the reply.
+When the person asks for a kind of thing instead of one object ("something to drink", "a snack"), use its category as the object and do not choose one object yourself: you do not know what is there, HERO sees it when it gets there. Say the category in the reply ("I will bring you a drink").
 
 ## The plan
 
@@ -97,6 +97,7 @@ Angle brackets stand for a name from the lists above. Roles that are not shown a
 | go to the <room> | `navigate-to` destination=<room> |
 | come here | `navigate-to` person=operator |
 | bring me the <object> from the <furniture> | `hand-over` object=<object>, person=operator, source=<furniture> |
+| bring me something to drink from the <furniture> | `hand-over` object=drink, person=operator, source=<furniture> |
 | take a <object> to <name> in the <room> | `hand-over` object=<object>, person=<name>, source=usual place of the object, destination=<room> |
 | put the <object> on the <furniture> | `place` object=<object>, source=usual place of the object, destination=<furniture> |
 | grab the <object> from the <furniture A> and put it on the <furniture B> | `pick-up` object=<object>, source=<furniture A>; then `place` object=it, destination=<furniture B> |
