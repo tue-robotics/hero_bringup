@@ -106,6 +106,9 @@
 
     <!-- Launch simulator if we are not on a real robot -->
     <group unless="$(optenv ROBOT_REAL false)" >
+        <!-- The simulated gripper's grasp check calibration replaces the real one of hero_description skills.yaml -->
+        <rosparam ns="$(arg namespace)/skills/arm_center/grasp_check" command="load"
+                  file="$(find hero_bringup)/parameters/simulator/grasp_check.yaml" />
 
         <!-- Start gazebo with correct environment -->
         <include file="$(find hero_bringup)/launch/simulation/simulation.launch" >

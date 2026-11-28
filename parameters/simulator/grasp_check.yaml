@@ -1,0 +1,7 @@
+# The gripper in Gazebo closes less far than HERO's: closed on nothing it reads hand_motor_joint -0.08, holding an apple
+# 0.005-0.04, open 1.04 (measured 2026-11-28). Replaces skills/arm_center/grasp_check of hero_description in simulation.
+closed_empty_position: -0.08
+min_opening_above_closed: 0.05
+# The simulated wrist force sensor varies by about 1 N between readings of the empty hand (same pose twice, and between
+# poses after turning into the base frame); an apple weighed 1.9 N. The minimum stays above that noise.
+min_load_newton: 1.5
