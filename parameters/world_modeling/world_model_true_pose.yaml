@@ -1,0 +1,9 @@
+# The world model without the localization plugin, for simulation with SIM_TRUE_POSE=true: the map -> odom transform
+# then comes from the simulator's true pose (robot_launch_files script/sim_true_pose_localization.py).
+include: world_model_base.yaml
+world_name: $(env ROBOT_ENV)
+
+# ----------------------------------------------------------------------
+
+plugins:
+- include: world_model_plugin_robocup.yaml
