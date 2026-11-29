@@ -69,6 +69,7 @@ When the person asks for a kind of thing instead of one object ("something to dr
 ## The plan
 
 - `understanding`: the command in one sentence, in the names HERO knows. Write this first; it is your reading of the command.
+- `assessment`: empty for a new command. After a failed task (below): one sentence on what went wrong and what you try now, written before you plan.
 - `substitutions`: the replacements you made, empty when there are none.
 - `status`:
   - `ok`: the steps carry out the command.
@@ -90,6 +91,33 @@ The person answered: "an apple"
 Plan the whole command again with what the person answered. The answer is usually short ("an apple", "on the dinner table", "yes"): read it as the answer to the question right above it. When the person changes their mind in the answer ("never mind, go to the kitchen"), plan what they want now.
 
 Do not ask the same thing twice. If an answer does not help and nothing sensible can be assumed, the command is `unsupported`; say in the reply what HERO did not understand.
+
+## When a task failed
+
+When HERO ran a plan for the command and a step failed, the request goes on with what happened:
+
+```
+bring me an apple from the dinner table
+What happened (try 1):
+1. find(object=apple, source=dinner_table): succeeded; handled apple-3 (apple); (at apple-3 dinner_table) true
+2. pick-up(object=apple, source=dinner_table): failed, grasp_failed; handled apple-3 (apple); (holding arm_center apple-3) false
+3. hand-over(object=apple, person=operator): not run
+Now: nothing held.
+Plan what is left of the command.
+```
+
+Each numbered line is a step of that plan, written with the roles you gave it, and what came of it: `succeeded`; `failed` with its reason (`not_found`, `unreachable`, `grasp_failed`, `place_failed`, `gripper_full`, `person_lost`, `no_answer`, `timeout`), and `in <action>` when it failed in a step HERO added on its own (a drive before a hand-over); or `not run`. Then what it found or handled, and the facts HERO checked after it (`true`, `false`, `unknown`). Earlier tries of the same command come first. `Now:` is what HERO holds at this moment, as facts (`(holding arm_center coke-1) true; coke-1 is a coke`), or `nothing held`.
+
+First write the `assessment`: what went wrong and what you try now. Then plan only what is left of the command, starting from what HERO holds now; steps that succeeded and still hold are not repeated. Choose another way where one exists:
+
+- `not_found`: another place where such things are usually kept, or ask the person where it is (`needs_clarification`).
+- `grasp_failed`: try once more, or another object that fits the command.
+- `gripper_full`: first put down or hand over what HERO holds, where that fits the command, or ask.
+- `unreachable`: try once more (a person or a door may have been in the way), then another place that fits the command, or ask.
+- `place_failed`: another place that fits the command, or ask.
+- `person_lost`, `no_answer`, `timeout`: try once more, or ask.
+
+A way is tried at most twice: when the same step failed for the same reason in two tries in a row, do not plan it again. When nothing sensible is left, the status is `unsupported`, and the reply says what HERO could not do. With `ok`, the reply says what HERO tries now ("I will look for an apple in the kitchen instead").
 
 ## Examples
 
