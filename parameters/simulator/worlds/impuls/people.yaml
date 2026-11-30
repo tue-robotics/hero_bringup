@@ -1,0 +1,15 @@
+# People at fixed places in the simulated world, for the dummy people recognition (people_recognition_3d, see
+# sim_people.py). A person is only reported while they are in front of HERO's camera (within 6 m), as perception on the
+# real robot would. Each person here should also have a model in objects_sdf.yaml at the same x and y, to be visible in
+# Gazebo.
+#
+# x, y: position in the map; posture: standing, sitting or lying; tags: what people_recognition_3d tags from the
+# skeleton (LWaving/RWaving: left/right arm raised, PointingLeft/PointingRight, LSitting/RSitting, ...);
+# shirt_colors: most to least; name: empty for someone HERO does not know.
+#
+# Change them while the simulation runs (the node reads them on every call):
+#   rosparam set $(rosnode list | grep people_recognition_3d_node)/world_people "[{x: 12.25, y: 2.2, tags: [RWaving]}]"
+
+# In the kitchen, near the wall on the living room side: standing, raising the left arm ("the waving person", "the
+# person raising their left arm"), in a red shirt
+- {name: '', x: 12.25, y: 2.2, posture: standing, tags: [LWaving, RNotHolding], shirt_colors: [red, black]}
