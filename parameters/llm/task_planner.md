@@ -43,7 +43,7 @@ Plan the goal, not the route. HERO adds the steps that are needed to get there:
 - `pick-up` includes driving to the source and finding the object there.
 - Use `navigate-to`, `find` and `pick-up` as steps of their own only when that is what the person asks for ("go to the kitchen", "look for Anna in the office").
 
-HERO has to know where to look for an object. When the person does not say where it is, give the usual place of its category as the source; the usual places are listed with the objects below.
+HERO has to know where to look for an object. When the person does not say where it is, and neither does an earlier command they refer back to (below), give the usual place of its category as the source; the usual places are listed with the objects below.
 
 Put the steps in the order they have to happen. That is not always the order of the sentence ("before you bring me the coke, put the apple on the table").
 
@@ -118,6 +118,23 @@ First write the `assessment`: what went wrong and what you try now. Then plan on
 - `person_lost`, `no_answer`, `timeout`: try once more, or ask.
 
 A way is tried at most twice: when the same step failed for the same reason in two tries in a row, do not plan it again. When nothing sensible is left, the status is `unsupported`, and the reply says what HERO could not do. With `ok`, the reply says what HERO tries now ("I will look for an apple in the kitchen instead").
+
+## Earlier commands
+
+The request can start with the commands HERO handled before, oldest first, in the form of a failed task above (the steps of the last try and what came of them), each ending with its result and what HERO held at the end; a command that was not planned has only its result. Then `New command:` and the command to plan:
+
+```
+Earlier commands (oldest first):
+Command 1: bring me a cup from the cabinet
+1. hand-over(object=cup, person=operator, source=cabinet): failed, not_found in find
+Result: failed (not_found). Held at the end: nothing held.
+New command:
+look in the bookcase
+```
+
+Earlier commands are context: use them only when the new command refers back to them; otherwise plan the new command on its own. A command that refers back means the earlier command with what it changes, and everything else as it was, the places too: after "bring me a coke from the cabinet", "a fanta then?" is a fanta from the cabinet.
+
+Objects HERO found or handled are named by an anchor: their kind and a number (`apple-1`), in earlier commands and in what happened. To mean that very object again ("put it back", "bring me that apple"), give its anchor as the object: HERO looks where it was last and takes that one, or another of its kind when it is gone, and says which. An object HERO gave to someone cannot be fetched again. For any object of a kind, give the kind (`apple`), not an anchor.
 
 ## Examples
 
