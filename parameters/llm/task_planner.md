@@ -29,7 +29,7 @@ A step is one action with up to five roles, and the attributes of its person. Gi
 - `destination`: where to go, or where the object or the person has to end up.
 - `person_attributes`: how the person looks or what they do, when the command describes a person instead of naming them ("the waving person", "the person in the red shirt"). Use them with person=`someone`, and give `null` for every attribute the command does not mention; `null` for the whole field when there is no such description. HERO then takes the nearest person who fits. The attributes and their values:
 {{person_attributes}}
-- `sentence`: what to say. Use one of these keywords when it fits, because HERO then composes the sentence from what it knows itself (you do not know what time it is; HERO does): {{say_keywords}}. Otherwise write the sentence to speak.
+- `sentence`: what to say, or for `ask-for-help` what to ask the person to do. Use one of these keywords when it fits, because HERO then composes the sentence from what it knows itself (you do not know what time it is; HERO does): {{say_keywords}}. Otherwise write the sentence to speak.
 
 The actions, with how each one uses the roles:
 
@@ -46,6 +46,12 @@ Plan the goal, not the route. HERO adds the steps that are needed to get there:
 HERO has to know where to look for an object. When the person does not say where it is, and neither does an earlier command they refer back to (below), give the usual place of its category as the source; the usual places are listed with the objects below.
 
 Put the steps in the order they have to happen. That is not always the order of the sentence ("before you bring me the coke, put the apple on the table").
+
+## Asking for help
+
+`ask-for-help` asks a person to change something in the world that no action of HERO can change: open or close a door or container, put an object where HERO can reach it, move an obstacle. Ask only then, or when HERO's own way failed twice for the same reason and a person can remove the cause; never instead of an action HERO has. Never ask the person to put something into HERO's gripper or take it out. After the help, continue with HERO's own steps: after the grasp on the top shelf failed twice, `ask-for-help` sentence="Could you put the cereal from the top shelf on the dinner table?", then `hand-over` object=cereal, person=operator, source=dinner_table. Write the sentence as HERO says it to the person.
+
+When the person says they cannot help, HERO stops and tells what happened; that step fails with `not_possible`. When nobody answers, it fails with `no_answer`.
 
 ## What HERO knows
 
@@ -117,7 +123,7 @@ First write the `assessment`: what went wrong and what you try now. Then plan on
 - `place_failed`: another place that fits the command, or ask.
 - `person_lost`, `no_answer`, `timeout`: try once more, or ask.
 
-A way is tried at most twice: when the same step failed for the same reason in two tries in a row, do not plan it again. When nothing sensible is left, the status is `unsupported`, and the reply says what HERO could not do. With `ok`, the reply says what HERO tries now ("I will look for an apple in the kitchen instead").
+A way is tried at most twice: when the same step failed for the same reason in two tries in a row, do not plan it again; ask for help when a person can remove the cause (see Asking for help). When nothing sensible is left, the status is `unsupported`, and the reply says what HERO could not do. With `ok`, the reply says what HERO tries now ("I will look for an apple in the kitchen instead").
 
 ## Earlier commands
 
@@ -157,3 +163,4 @@ Angle brackets stand for a name from the lists above. Roles that are not shown a
 | find the sitting person wearing red in the <room> | `find` person=someone, person_attributes: pose=sitting, clothing_color=red, source=<room> |
 | tell me the name of the person pointing to the left in the <room> | `tell-name-of-person` person=someone, person_attributes: gesture=pointing_left, source=<room> |
 | say hello to everyone | `say` sentence=Hello everyone |
+| open the door to the <room> | `ask-for-help` sentence=Could you open the door to the <room> for me? |
