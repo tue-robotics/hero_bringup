@@ -9,7 +9,8 @@
 logging: false
 
 backends:
-  # llama-server of llama_server_ros; one server and one model for both jobs
+  # llama-server of llama_server_ros on HERO2 (llm_model_server.yaml); one server and one model for both jobs.
+  # localhost: the clients run on HERO2 too; from HERO1 it would be http://hero2.local:8080/v1 (and host 0.0.0.0)
   local_server:
     provider: model_server
     base_url: http://localhost:8080/v1

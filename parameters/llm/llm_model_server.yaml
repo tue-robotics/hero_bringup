@@ -1,0 +1,23 @@
+# HERO's model server (llama_server_ros), started on HERO2 with the bringup; it answers llm_client's local profile
+# (parameters/llm/llm_client.yaml: backend local_server). LLAMA_SERVER_ROS_MODEL=<name> picks another downloaded model,
+# e.g. qwen3.5-0.8b on a development machine with a 4 GB GPU.
+
+# A model of llama_server_ros's catalogue, downloaded on HERO2 (tue-env target hero2: LLAMA_SERVER_ROS_MODELS).
+# Until the candidates are measured on HERO2 (L1d, then L2), the 4B one.
+model: qwen3.5-4b
+# The model's name in the API: llm_client.yaml's local_server backend asks for this one
+alias: local
+# Only HERO2 itself: HERO2 is the laptop with the GPU, where the challenges (with the planner) and perception run;
+# HERO1 is the robot's own computer. If a client ever runs on HERO1 (or another machine), set 0.0.0.0 here and that
+# client's llm_client.yaml base_url to http://hero2.local:8080/v1.
+host: 127.0.0.1
+port: 8080
+# Tokens of all parallel requests together, split over the slots: the planner's request alone is about 4200 tokens
+# (its instructions), more with history and memory; an image adds a few hundred
+context: 32768
+# Requests answered at the same time: the planner and the VLM tools
+parallel: 2
+gpu_layers: all
+# No thinking before the answer (36j); quoted, YAML reads a bare off as false
+reasoning: "off"
+extra_arguments: []

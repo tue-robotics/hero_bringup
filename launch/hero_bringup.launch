@@ -32,6 +32,9 @@
     <arg name="use_task" default="$(optenv USE_TASK false)" />
     <arg name="use_teleop" default="$(optenv USE_TELEOP false)" />
     <arg name="use_web" default="$(optenv USE_WEB false)" />
+    <!-- The model server for the planner and the VLM tools (llama_server_ros): on the robot always; in simulation on
+         request, with roslaunch robot_launch_files llm_model_server.launch -->
+    <arg name="llm_model_server" default="$(optenv ROBOT_REAL false)" />
     <arg name="use_geometry" default="$(optenv USE_GEOMETRY false)" />
     <arg name="map" default="$(optenv ROS_HOME ~/.ros)/map/map.yaml" />
 
@@ -155,6 +158,10 @@
             <node pkg="rgbd" type="get_3d_point_from_image_roi_node" name="project_3d_point_from_image_roi" respawn="true" />
         </group>
 
+        <!-- LLM MODEL SERVER on HERO2, the laptop with the GPU, where the challenges run -->
+        <include file="$(find robot_launch_files)/launch/llm/llm_model_server.launch" if="$(arg llm_model_server)">
+            <arg name="machine" value="hero2"/>
+        </include>
          <!-- SPEECH RECOGNITION -->
         <include file="$(find robot_launch_files)/launch/interaction/speech_recognition.launch">
             <arg name="machine" value="hero1"/>
