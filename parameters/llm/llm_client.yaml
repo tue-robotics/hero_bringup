@@ -1,0 +1,40 @@
+# Which model answers which job of HERO (llm_client, found through $ROBOT_BRINGUP_PATH).
+# Never put a key here: keys go in llm_client/.env/llm.env, which is not committed.
+#
+# Profiles: local is the model server on HERO2 (llama_server_ros), cloud a service on the internet.
+# LLM_PROFILE=local or cloud switches every job that has that profile, for a test.
+# A job on cloud that also has local asks local when the cloud cannot answer (no connection, timeout, overloaded).
+
+# true: log every request (job, profile, latency, tokens)
+logging: false
+
+backends:
+  # llama-server of llama_server_ros; one server and one model for both jobs
+  local_server:
+    provider: model_server
+    base_url: http://localhost:8080/v1
+    model: local
+    timeout: 30
+  # Claude through the Claude Code CLI and its login on this machine; for development, no images
+  claude_code:
+    provider: claude_code
+    model: sonnet
+    effort: low
+    timeout: 60
+  # Claude in Microsoft Foundry; the key (and the resource) in llm.env
+  # foundry:
+  #   provider: foundry
+  #   model: <deployment>
+  #   effort: low
+  #   timeout: 20
+
+jobs:
+  # The task planner (action_server.llm). Claude until the local model is measured (L2).
+  planner:
+    profile: cloud
+    cloud: claude_code
+    local: local_server
+  # Questions about camera images (perception, P4)
+  vlm:
+    profile: local
+    local: local_server
